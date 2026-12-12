@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -323,20 +324,13 @@
 <body>
   <header class="site-header">
     <div class="nav-wrap">
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button"
+        aria-label="Open menu" aria-expanded="false">
         ☰
       </button>
       <a class="brand" href="index.html">
-        <img
-          src="assets/aiko-logo.png"
-          alt="Aikō Matcha"
-          style="height:45px;width:auto;display:block;"
-        >
+        <img src="assets/aiko-logo.png" alt="Aikō Matcha"
+          style="height:45px;width:auto;display:block;">
       </a>
       <a class="cart-link" href="cart.html" aria-label="Shopping cart">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -359,16 +353,19 @@
       <a href="contact.html">Contact</a>
     </nav>
   </header>
+
   <main class="checkout-page">
     <div class="checkout-heading">
       <h1>Checkout</h1>
       <p>You're one step closer to your little matcha ritual.</p>
     </div>
+
     <div id="empty-cart" class="empty-cart" hidden>
       <h2>Your cart is empty.</h2>
       <p>Add something from our collection to continue.</p>
       <a href="shop.html">Continue shopping</a>
     </div>
+
     <div class="checkout-layout" id="checkout-content">
       <div>
         <form id="checkout-form">
@@ -390,6 +387,7 @@
                 autocomplete="tel" required>
             </div>
           </section>
+
           <section class="checkout-section">
             <h2>Delivery Address</h2>
             <div class="checkout-field">
@@ -418,6 +416,7 @@
                 placeholder="Additional delivery instructions"></textarea>
             </div>
           </section>
+
           <section class="checkout-section">
             <h2>Shipping Method</h2>
             <label class="shipping-option">
@@ -436,6 +435,7 @@
               </span>
               <span class="option-price">FREE</span>
             </label>
+
             <label class="shipping-option">
               <input type="radio" name="shipping" value="90"
                 data-label="South Luzon" data-time="3 to 5 business days">
@@ -445,6 +445,7 @@
               </span>
               <span class="option-price">₱90.00</span>
             </label>
+
             <label class="shipping-option">
               <input type="radio" name="shipping" value="100"
                 data-label="Metro Manila" data-time="3 to 5 business days">
@@ -454,6 +455,7 @@
               </span>
               <span class="option-price">₱100.00</span>
             </label>
+
             <label class="shipping-option">
               <input type="radio" name="shipping" value="110"
                 data-label="Central Luzon" data-time="3 to 5 business days">
@@ -463,6 +465,7 @@
               </span>
               <span class="option-price">₱110.00</span>
             </label>
+
             <label class="shipping-option">
               <input type="radio" name="shipping" value="130"
                 data-label="North Luzon" data-time="3 to 5 business days">
@@ -472,6 +475,7 @@
               </span>
               <span class="option-price">₱130.00</span>
             </label>
+
             <label class="shipping-option">
               <input type="radio" name="shipping" value="160"
                 data-label="Visayas" data-time="5 to 8 business days">
@@ -481,6 +485,7 @@
               </span>
               <span class="option-price">₱160.00</span>
             </label>
+
             <label class="shipping-option">
               <input type="radio" name="shipping" value="190"
                 data-label="Mindanao" data-time="5 to 8 business days">
@@ -491,6 +496,7 @@
               <span class="option-price">₱190.00</span>
             </label>
           </section>
+
           <section class="checkout-section">
             <h2>Payment Method</h2>
             <label class="payment-option">
@@ -509,6 +515,7 @@
               <input type="radio" name="payment" value="Maya">
               <span class="option-info"><strong>Maya</strong></span>
             </label>
+
             <div class="payment-qr" id="payment-qr">
               <strong id="qr-title">Payment QR Code</strong>
               <img id="qr-image" src="" alt="Selected payment QR code">
@@ -530,51 +537,56 @@
               </div>
             </div>
           </section>
+
           <p class="checkout-note">
             Your order number will be generated when you submit your order.
             Please use it when sending your payment confirmation.
           </p>
-          <p id="order-status" class="checkout-note" role="status" aria-live="polite"></p>
-          <button class="checkout-button" type="submit" id="place-order-button">
+          <p id="order-status" class="checkout-note" role="status"
+            aria-live="polite"></p>
+          <button class="checkout-button" type="submit"
+            id="place-order-button">
             Place Order
           </button>
         </form>
       </div>
+
       <aside class="order-summary">
         <h2>Your Order</h2>
         <div class="discount-box">
           <label for="discount-code">DISCOUNT CODE</label>
           <div class="discount-input-row">
-            <input
-              id="discount-code"
-              type="text"
-              placeholder="Enter code"
-              autocomplete="off"
-              aria-label="Discount code"
-            >
-            <button type="button" id="apply-discount">
-              APPLY
-            </button>
+            <input id="discount-code" type="text"
+              placeholder="Enter code" autocomplete="off"
+              aria-label="Discount code">
+            <button type="button" id="apply-discount">APPLY</button>
           </div>
-          <p id="discount-message" role="status" aria-live="polite"></p>
+          <p id="discount-message" role="status"
+            aria-live="polite"></p>
         </div>
+
         <div id="checkout-items"></div>
+
         <div class="summary-item">
           <span>Subtotal</span>
           <span id="checkout-subtotal">₱0.00</span>
         </div>
+
         <div class="summary-item" id="discount-row" hidden>
-          <span>Discount (AIKO1212)</span>
+          <span>Discount</span>
           <span id="checkout-discount">-₱0.00</span>
         </div>
+
         <div class="summary-item">
           <span id="shipping-label">Shipping</span>
           <span id="checkout-shipping">₱0.00</span>
         </div>
+
         <div class="summary-total">
           <span>Total</span>
           <span id="checkout-total">₱0.00</span>
         </div>
+
         <p class="checkout-note">
           Regular orders qualify for automatic free shipping at ₱2,500.
           Use AIKO1212 for 12% off and free shipping at ₱1,500 after discount.
@@ -584,6 +596,7 @@
       </aside>
     </div>
   </main>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <a href="index.html" class="footer-brand">
@@ -594,328 +607,521 @@
       <p>© <span data-year></span> AIKŌ Matcha</p>
     </div>
   </footer>
+
   <script>
-    (function () {
-      const ORDER_API_URL =
-        "https://script.google.com/macros/s/AKfycbxHSBlyzJsV_UqV1l9hrVLX0_U_iWQZd6nCIoSzkBBUQT1j6DzD1nTg5sIACSN_rQC_kQ/exec";
-      const REGULAR_FREE_SHIPPING_THRESHOLD = 2500;
-      const DISCOUNTED_FREE_SHIPPING_THRESHOLD = 1500;
-      const HOLIDAY_FREE_SHIPPING_THRESHOLD = 2500;
-      const DISCOUNT_CODE = "AIKO1212";
-      const DISCOUNT_RATE = 0.12;
-      const HOLIDAY_LAUNCH_AT =
-        new Date('2026-12-01T00:00:00+08:00').getTime();
-      const HOLIDAY_BUNDLE_NAMES = [
-        'Evergreen Duo',
-        'Winter Duo',
-        'Christmas Classic'
-      ];
-      const money = amount =>
-        new Intl.NumberFormat('en-PH', {
-          style: 'currency',
-          currency: 'PHP'
-        }).format(amount);
-      function getCart() {
-        try {
-          return JSON.parse(localStorage.getItem('aikoCart') || '[]');
-        } catch (error) {
-          return [];
-        }
+  (function () {
+    const ORDER_API_URL =
+      "https://script.google.com/macros/s/AKfycbxHSBlyzJsV_UqV1l9hrVLX0_U_iWQZd6nCIoSzkBBUQT1j6DzD1nTg5sIACSN_rQC_kQ/exec";
+
+    const REGULAR_FREE_SHIPPING_THRESHOLD = 2500;
+    const DISCOUNTED_FREE_SHIPPING_THRESHOLD = 1500;
+    const HOLIDAY_FREE_SHIPPING_THRESHOLD = 2500;
+
+    const DISCOUNT_CODE = "AIKO1212";
+    const DISCOUNT_RATE = 0.12;
+
+    const EXCLUSIVE_CODES = {
+      JOEBERT: true,
+      ARNE: true,
+      OGBESTIE: true
+    };
+
+    const EXCLUSIVE_PRICES = {
+      hinata: 1050,
+      shinrin: 830
+    };
+
+    const HOLIDAY_LAUNCH_AT =
+      new Date("2026-12-01T00:00:00+08:00").getTime();
+
+    const HOLIDAY_BUNDLE_NAMES = [
+      "Evergreen Duo",
+      "Winter Duo",
+      "Christmas Classic"
+    ];
+
+    const money = amount =>
+      new Intl.NumberFormat("en-PH", {
+        style: "currency",
+        currency: "PHP"
+      }).format(amount);
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem("aikoCart") || "[]");
+      } catch (error) {
+        return [];
       }
-      const cart = getCart();
-      const emptyCart = document.getElementById('empty-cart');
-      const checkoutContent =
-        document.getElementById('checkout-content');
-      if (!cart.length) {
-        emptyCart.hidden = false;
-        checkoutContent.hidden = true;
-        return;
-      }
-      const itemsContainer =
-        document.getElementById('checkout-items');
-      const isHolidayItem = item =>
-        HOLIDAY_BUNDLE_NAMES.some(name =>
-          String(item.name || '').trim().toLowerCase() ===
-          name.toLowerCase()
-        );
-      const holidayItems = cart.filter(isHolidayItem);
-      const regularItems = cart.filter(item => !isHolidayItem(item));
-      const hasHolidayItems = holidayItems.length > 0;
-      const hasRegularItems = regularItems.length > 0;
-      const isMixedOrder =
-        hasHolidayItems && hasRegularItems;
-      const isHolidayOnly =
-        hasHolidayItems && !hasRegularItems;
-      const subtotal = cart.reduce((total, item) => {
-        return total +
-          Number(item.price || 0) *
-          Number(item.quantity || 0);
-      }, 0);
-      const regularSubtotal = regularItems.reduce((total, item) => {
-        return total +
-          Number(item.price || 0) *
-          Number(item.quantity || 0);
-      }, 0);
-      const holidaySubtotal = holidayItems.reduce((total, item) => {
-        return total +
-          Number(item.price || 0) *
-          Number(item.quantity || 0);
-      }, 0);
+    }
+
+    const cart = getCart();
+    const emptyCart = document.getElementById("empty-cart");
+    const checkoutContent =
+      document.getElementById("checkout-content");
+
+    if (!cart.length) {
+      emptyCart.hidden = false;
+      checkoutContent.hidden = true;
+      return;
+    }
+
+    const itemsContainer =
+      document.getElementById("checkout-items");
+
+    const isHolidayItem = item =>
+      HOLIDAY_BUNDLE_NAMES.some(name =>
+        String(item.name || "").trim().toLowerCase() ===
+        name.toLowerCase()
+      );
+
+    const holidayItems = cart.filter(isHolidayItem);
+    const regularItems = cart.filter(item => !isHolidayItem(item));
+
+    const hasHolidayItems = holidayItems.length > 0;
+    const hasRegularItems = regularItems.length > 0;
+    const isMixedOrder = hasHolidayItems && hasRegularItems;
+    const isHolidayOnly = hasHolidayItems && !hasRegularItems;
+
+    const subtotal = cart.reduce((total, item) =>
+      total + Number(item.price || 0) * Number(item.quantity || 0), 0
+    );
+
+    const regularSubtotal = regularItems.reduce((total, item) =>
+      total + Number(item.price || 0) * Number(item.quantity || 0), 0
+    );
+
+    const holidaySubtotal = holidayItems.reduce((total, item) =>
+      total + Number(item.price || 0) * Number(item.quantity || 0), 0
+    );
+
+    const discountInput =
+      document.getElementById("discount-code");
+
+    const applyDiscountButton =
+      document.getElementById("apply-discount");
+
+    const discountMessage =
+      document.getElementById("discount-message");
+
+    const discountRow =
+      document.getElementById("discount-row");
+
+    const discountDisplay =
+      document.getElementById("checkout-discount");
+
+    const discountLabel =
+      discountRow.querySelector("span:first-child");
+
+    const shippingInputs =
+      document.querySelectorAll('input[name="shipping"]');
+
+    let appliedDiscountCode = "";
+    let discountAmount = 0;
+    let discountedSubtotal = subtotal;
+    let freeShipping = false;
+
+    function getExclusiveDiscount() {
+      let amount = 0;
+      let eligibleQuantity = 0;
+
       cart.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'summary-item';
-        const name = document.createElement('span');
+        const name = String(item.name || "").trim().toLowerCase();
+        const quantity = Number(item.quantity || 0);
+        const originalPrice = Number(item.price || 0);
+
+        if (name === "hinata") {
+          amount += Math.max(
+            0, originalPrice - EXCLUSIVE_PRICES.hinata
+          ) * quantity;
+          eligibleQuantity += quantity;
+        } else if (name === "shinrin") {
+          amount += Math.max(
+            0, originalPrice - EXCLUSIVE_PRICES.shinrin
+          ) * quantity;
+          eligibleQuantity += quantity;
+        }
+      });
+
+      return {
+        amount: Math.round(amount * 100) / 100,
+        eligibleQuantity
+      };
+    }
+
+    function getFinalItemPrice(item) {
+      if (!Object.prototype.hasOwnProperty.call(
+        EXCLUSIVE_CODES, appliedDiscountCode
+      )) {
+        return Number(item.price || 0);
+      }
+
+      const name = String(item.name || "").trim().toLowerCase();
+
+      if (name === "hinata") {
+        return EXCLUSIVE_PRICES.hinata;
+      }
+
+      if (name === "shinrin") {
+        return EXCLUSIVE_PRICES.shinrin;
+      }
+
+      return Number(item.price || 0);
+    }
+
+    function renderCartItems() {
+      itemsContainer.innerHTML = "";
+
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "summary-item";
+
+        const name = document.createElement("span");
         name.textContent =
-          `${item.name || 'Product'} × ${Number(item.quantity || 0)}`;
-        const price = document.createElement('span');
+          `${item.name || "Product"} × ${Number(item.quantity || 0)}`;
+
+        const price = document.createElement("span");
         price.textContent = money(
-          Number(item.price || 0) *
-          Number(item.quantity || 0)
+          getFinalItemPrice(item) * Number(item.quantity || 0)
         );
+
         row.append(name, price);
         itemsContainer.appendChild(row);
       });
-      document.getElementById('checkout-subtotal').textContent =
-        money(subtotal);
-      const shippingInputs =
-        document.querySelectorAll('input[name="shipping"]');
-      const discountInput =
-        document.getElementById('discount-code');
-      const applyDiscountButton =
-        document.getElementById('apply-discount');
-      const discountMessage =
-        document.getElementById('discount-message');
-      const discountRow =
-        document.getElementById('discount-row');
-      const discountDisplay =
-        document.getElementById('checkout-discount');
-      let appliedDiscountCode = '';
-      let discountAmount = 0;
-      let discountedSubtotal = subtotal;
-      let freeShipping = false;
-      function calculateDiscount() {
-        discountAmount = 0;
-        discountedSubtotal = subtotal;
-        if (appliedDiscountCode === DISCOUNT_CODE &&
-            hasRegularItems) {
-          discountAmount =
-            Math.round(regularSubtotal * DISCOUNT_RATE * 100) / 100;
-          discountedSubtotal = subtotal - discountAmount;
-        }
+    }
+
+    document.getElementById("checkout-subtotal").textContent =
+      money(subtotal);
+
+    function calculateDiscount() {
+      discountAmount = 0;
+      discountedSubtotal = subtotal;
+
+      if (appliedDiscountCode === DISCOUNT_CODE && hasRegularItems) {
+        discountAmount =
+          Math.round(regularSubtotal * DISCOUNT_RATE * 100) / 100;
       }
-      function calculateFreeShipping() {
-        if (isMixedOrder) {
-          return true;
-        }
-        if (appliedDiscountCode === DISCOUNT_CODE &&
-            hasRegularItems) {
-          return discountedSubtotal >=
-            DISCOUNTED_FREE_SHIPPING_THRESHOLD;
-        }
-        if (isHolidayOnly) {
-          return holidaySubtotal >=
-            HOLIDAY_FREE_SHIPPING_THRESHOLD;
-        }
-        return subtotal >= REGULAR_FREE_SHIPPING_THRESHOLD;
+
+      if (Object.prototype.hasOwnProperty.call(
+        EXCLUSIVE_CODES, appliedDiscountCode
+      )) {
+        discountAmount = getExclusiveDiscount().amount;
       }
-      function getShippingFee(selected) {
-        if (!selected) return 0;
-        if (Number(selected.value) === 0) return 0;
-        if (freeShipping) return 0;
-        return Number(selected.value);
+
+      discountedSubtotal = Math.round(
+        (subtotal - discountAmount) * 100
+      ) / 100;
+    }
+
+    function calculateFreeShipping() {
+      if (isMixedOrder) {
+        return true;
       }
-      function updateTotal() {
-        calculateDiscount();
-        freeShipping = calculateFreeShipping();
-        discountRow.hidden = discountAmount <= 0;
-        discountDisplay.textContent =
-          '-' + money(discountAmount);
-        const selected = document.querySelector(
-          'input[name="shipping"]:checked'
-        );
-        shippingInputs.forEach(input => {
-          const price = input.closest('.shipping-option')
-            .querySelector('.option-price');
-          const regularFee = Number(input.value);
-          price.textContent =
-            regularFee === 0 || freeShipping
-              ? 'FREE'
-              : money(regularFee);
-        });
-        const shipping = getShippingFee(selected);
-        document.getElementById('checkout-shipping').textContent =
-          selected ? money(shipping) : 'Select shipping';
-        document.getElementById('shipping-label').textContent =
-          selected
-            ? `Shipping – ${selected.dataset.label}${
-                (freeShipping && Number(selected.value) > 0)
-                  ? ' (Free)'
-                  : ''
-              }`
-            : 'Shipping';
-        const total = discountedSubtotal + shipping;
-        document.getElementById('checkout-total').textContent =
-          money(total);
+
+      if (appliedDiscountCode === DISCOUNT_CODE && hasRegularItems) {
+        return discountedSubtotal >= DISCOUNTED_FREE_SHIPPING_THRESHOLD;
       }
-      applyDiscountButton.addEventListener('click', function () {
-        const enteredCode =
-          discountInput.value.trim().toUpperCase();
-        if (!enteredCode) {
-          appliedDiscountCode = '';
-          discountMessage.textContent =
-            'Please enter a discount code.';
-          discountMessage.style.color = '#a33';
-          updateTotal();
-          return;
-        }
-        if (enteredCode !== DISCOUNT_CODE) {
-          appliedDiscountCode = '';
-          discountMessage.textContent =
-            'Invalid discount code. Please check and try again.';
-          discountMessage.style.color = '#a33';
-          updateTotal();
-          return;
-        }
-        if (!hasRegularItems) {
-          appliedDiscountCode = '';
-          discountMessage.textContent =
-            'AIKO1212 applies to regular products only. Holiday Sets are excluded.';
-          discountMessage.style.color = '#a33';
-          updateTotal();
-          return;
-        }
-        appliedDiscountCode = DISCOUNT_CODE;
-        discountMessage.textContent =
-          'AIKO1212 applied! You received 12% off eligible products.';
-        discountMessage.style.color = '#173D23';
-        discountInput.value = DISCOUNT_CODE;
-        updateTotal();
-      });
-      discountInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter') {
-          event.preventDefault();
-          applyDiscountButton.click();
-        }
-      });
+
+      if (isHolidayOnly) {
+        return holidaySubtotal >= HOLIDAY_FREE_SHIPPING_THRESHOLD;
+      }
+
+      return subtotal >= REGULAR_FREE_SHIPPING_THRESHOLD;
+    }
+
+    function getShippingFee(selected) {
+      if (!selected) return 0;
+      if (Number(selected.value) === 0) return 0;
+      if (freeShipping) return 0;
+
+      return Number(selected.value);
+    }
+
+    function updateTotal() {
+      calculateDiscount();
+      freeShipping = calculateFreeShipping();
+
+      discountRow.hidden = discountAmount <= 0;
+      discountDisplay.textContent = "-" + money(discountAmount);
+
+      discountLabel.textContent = appliedDiscountCode
+        ? `Discount (${appliedDiscountCode})`
+        : "Discount";
+
+      renderCartItems();
+
+      const selected = document.querySelector(
+        'input[name="shipping"]:checked'
+      );
+
       shippingInputs.forEach(input => {
-        input.addEventListener('change', updateTotal);
+        const price = input.closest(".shipping-option")
+          .querySelector(".option-price");
+
+        const regularFee = Number(input.value);
+
+        price.textContent =
+          regularFee === 0 || freeShipping
+            ? "FREE"
+            : money(regularFee);
       });
-      const paymentImages = {
-        GCash: 'assets/gcash.jpg',
-        BPI: 'assets/bpi.PNG',
-        GoTyme: 'assets/gotyme.png',
-        Maya: 'assets/paymaya.png'
-      };
-      document.querySelectorAll('input[name="payment"]').forEach(input => {
-        input.addEventListener('change', function () {
-          const qr = document.getElementById('payment-qr');
-          const image = document.getElementById('qr-image');
-          const title = document.getElementById('qr-title');
-          image.src = paymentImages[this.value];
-          image.alt = this.value + ' payment QR code';
-          title.textContent = this.value + ' Payment QR Code';
-          qr.classList.add('visible');
-        });
-      });
-      updateTotal();
-      const checkoutForm =
-        document.getElementById('checkout-form');
-      const placeOrderButton =
-        document.getElementById('place-order-button');
-      const orderStatus =
-        document.getElementById('order-status');
-      checkoutForm.addEventListener('submit', async function (event) {
-        event.preventDefault();
-        if (!checkoutForm.reportValidity()) {
-          return;
-        }
-        if (!cart || cart.length === 0) {
-          orderStatus.textContent =
-            'Your cart is empty. Please add a product before placing your order.';
-          orderStatus.style.color = '#a33';
-          return;
-        }
-        const hasHolidayBundle = cart.some(isHolidayItem);
-        if (hasHolidayBundle && Date.now() < HOLIDAY_LAUNCH_AT) {
-          orderStatus.textContent =
-            'Holiday Sets will be available for purchase starting December 1, 2026.';
-          orderStatus.style.color = '#a33';
-          return;
-        }
-        const selectedShipping = document.querySelector(
-          'input[name="shipping"]:checked'
-        );
-        const selectedPayment = document.querySelector(
-          'input[name="payment"]:checked'
-        );
-        if (!selectedShipping || !selectedPayment) {
-          orderStatus.textContent =
-            'Please select your shipping and payment methods.';
-          orderStatus.style.color = '#a33';
-          return;
-        }
+
+      const shipping = getShippingFee(selected);
+
+      document.getElementById("checkout-shipping").textContent =
+        selected ? money(shipping) : "Select shipping";
+
+      document.getElementById("shipping-label").textContent =
+        selected
+          ? `Shipping – ${selected.dataset.label}${
+              freeShipping && Number(selected.value) > 0
+                ? " (Free)"
+                : ""
+            }`
+          : "Shipping";
+
+      const total = discountedSubtotal + shipping;
+
+      document.getElementById("checkout-total").textContent =
+        money(total);
+    }
+
+    applyDiscountButton.addEventListener("click", function () {
+      const enteredCode =
+        discountInput.value.trim().toUpperCase();
+
+      appliedDiscountCode = "";
+
+      if (!enteredCode) {
+        discountMessage.textContent =
+          "Please enter a discount code.";
+        discountMessage.style.color = "#a33";
         updateTotal();
-        const shippingFee = getShippingFee(selectedShipping);
-        const finalTotal = discountedSubtotal + shippingFee;
-        const orderData = {
-          fullName: document.getElementById('customer-name').value.trim(),
-          email: document.getElementById('customer-email').value.trim(),
-          mobile: document.getElementById('customer-phone').value.trim(),
-          address: document.getElementById('customer-address').value.trim(),
-          city: document.getElementById('customer-city').value.trim(),
-          province: document.getElementById('customer-province').value.trim(),
-          postalCode: document.getElementById('customer-postal').value.trim(),
-          shippingMethod: selectedShipping.dataset.label,
-          shippingFee: shippingFee,
-          paymentMethod: selectedPayment.value,
-          items: cart,
-          subtotal: subtotal,
-          regularSubtotal: regularSubtotal,
-          holidaySubtotal: holidaySubtotal,
-          discountCode: appliedDiscountCode,
-          discountAmount: discountAmount,
-          discountedSubtotal: discountedSubtotal,
-          total: finalTotal,
-          notes: document.getElementById('customer-notes').value.trim()
-        };
-        placeOrderButton.disabled = true;
-        placeOrderButton.textContent = 'Submitting Order...';
-        orderStatus.textContent =
-          'Please wait while we submit your order.';
-        try {
-          const response = await fetch(ORDER_API_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify(orderData)
-          });
-          const result = await response.json();
-          if (!result.success) {
-            throw new Error(
-              result.message || 'Unable to submit your order.'
-            );
-          }
-          orderStatus.textContent =
-            'Thank you! Your order number is ' +
-            result.orderNumber +
-            '. Please save this number and send your payment confirmation.';
-          orderStatus.style.color = '#173D23';
-          placeOrderButton.textContent = 'Order Submitted';
-          localStorage.removeItem('aikoCart');
-          if (typeof updateCartCount === 'function') {
-            updateCartCount();
-          }
-        } catch (error) {
-          console.error('Order submission error:', error);
-          orderStatus.textContent =
-            'We could not confirm your order submission. Please contact us at aikomatchaph@gmail.com before trying again, so we can check whether your order was received.';
-          orderStatus.style.color = '#a33';
-          placeOrderButton.disabled = false;
-          placeOrderButton.textContent = 'Try Again';
+        return;
+      }
+
+      if (enteredCode === DISCOUNT_CODE) {
+        if (!hasRegularItems) {
+          discountMessage.textContent =
+            "AIKO1212 applies to regular products only. Holiday Sets are excluded.";
+          discountMessage.style.color = "#a33";
+          updateTotal();
+          return;
         }
+
+        appliedDiscountCode = DISCOUNT_CODE;
+
+        discountMessage.textContent =
+          "AIKO1212 applied! You received 12% off eligible products.";
+        discountMessage.style.color = "#173D23";
+
+      } else if (Object.prototype.hasOwnProperty.call(
+        EXCLUSIVE_CODES, enteredCode
+      )) {
+        if (hasHolidayItems) {
+          discountMessage.textContent =
+            "Exclusive discount codes cannot be used with Holiday Sets.";
+          discountMessage.style.color = "#a33";
+          updateTotal();
+          return;
+        }
+
+        const exclusiveDiscount = getExclusiveDiscount();
+
+        if (exclusiveDiscount.eligibleQuantity === 0) {
+          discountMessage.textContent =
+            "This exclusive code applies to Hinata and Shinrin only.";
+          discountMessage.style.color = "#a33";
+          updateTotal();
+          return;
+        }
+
+        appliedDiscountCode = enteredCode;
+
+        discountMessage.textContent =
+          `${enteredCode} applied! Hinata is ₱1,050 and Shinrin is ₱830.`;
+        discountMessage.style.color = "#173D23";
+
+      } else {
+        discountMessage.textContent =
+          "Invalid discount code. Please check and try again.";
+        discountMessage.style.color = "#a33";
+        updateTotal();
+        return;
+      }
+
+      discountInput.value = enteredCode;
+      updateTotal();
+    });
+
+    discountInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        applyDiscountButton.click();
+      }
+    });
+
+    shippingInputs.forEach(input => {
+      input.addEventListener("change", updateTotal);
+    });
+
+    const paymentImages = {
+      GCash: "assets/gcash.jpg",
+      BPI: "assets/bpi.PNG",
+      GoTyme: "assets/gotyme.png",
+      Maya: "assets/paymaya.png"
+    };
+
+    document.querySelectorAll('input[name="payment"]').forEach(input => {
+      input.addEventListener("change", function () {
+        const qr = document.getElementById("payment-qr");
+        const image = document.getElementById("qr-image");
+        const title = document.getElementById("qr-title");
+
+        image.src = paymentImages[this.value];
+        image.alt = this.value + " payment QR code";
+        title.textContent = this.value + " Payment QR Code";
+
+        qr.classList.add("visible");
       });
-    })();
+    });
+
+    updateTotal();
+
+    const checkoutForm =
+      document.getElementById("checkout-form");
+
+    const placeOrderButton =
+      document.getElementById("place-order-button");
+
+    const orderStatus =
+      document.getElementById("order-status");
+
+    checkoutForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      if (!checkoutForm.reportValidity()) {
+        return;
+      }
+
+      if (!cart || cart.length === 0) {
+        orderStatus.textContent =
+          "Your cart is empty. Please add a product before placing your order.";
+        orderStatus.style.color = "#a33";
+        return;
+      }
+
+      const hasHolidayBundle = cart.some(isHolidayItem);
+
+      if (hasHolidayBundle && Date.now() < HOLIDAY_LAUNCH_AT) {
+        orderStatus.textContent =
+          "Holiday Sets will be available for purchase starting December 1, 2026.";
+        orderStatus.style.color = "#a33";
+        return;
+      }
+
+      const selectedShipping = document.querySelector(
+        'input[name="shipping"]:checked'
+      );
+
+      const selectedPayment = document.querySelector(
+        'input[name="payment"]:checked'
+      );
+
+      if (!selectedShipping || !selectedPayment) {
+        orderStatus.textContent =
+          "Please select your shipping and payment methods.";
+        orderStatus.style.color = "#a33";
+        return;
+      }
+
+      if (
+        appliedDiscountCode &&
+        discountInput.value.trim().toUpperCase() !== appliedDiscountCode
+      ) {
+        orderStatus.textContent =
+          "Please reapply your discount code before placing your order.";
+        orderStatus.style.color = "#a33";
+        return;
+      }
+
+      updateTotal();
+
+      const shippingFee = getShippingFee(selectedShipping);
+      const finalTotal = discountedSubtotal + shippingFee;
+
+      const orderData = {
+        fullName: document.getElementById("customer-name").value.trim(),
+        email: document.getElementById("customer-email").value.trim(),
+        mobile: document.getElementById("customer-phone").value.trim(),
+        address: document.getElementById("customer-address").value.trim(),
+        city: document.getElementById("customer-city").value.trim(),
+        province: document.getElementById("customer-province").value.trim(),
+        postalCode: document.getElementById("customer-postal").value.trim(),
+        shippingMethod: selectedShipping.dataset.label,
+        shippingFee: shippingFee,
+        paymentMethod: selectedPayment.value,
+        items: cart,
+        subtotal: subtotal,
+        regularSubtotal: regularSubtotal,
+        holidaySubtotal: holidaySubtotal,
+        discountCode: appliedDiscountCode,
+        discountAmount: discountAmount,
+        discountedSubtotal: discountedSubtotal,
+        total: finalTotal,
+        notes: document.getElementById("customer-notes").value.trim()
+      };
+
+      placeOrderButton.disabled = true;
+      placeOrderButton.textContent = "Submitting Order...";
+
+      orderStatus.textContent =
+        "Please wait while we submit your order.";
+
+      try {
+        const response = await fetch(ORDER_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(
+            result.message || "Unable to submit your order."
+          );
+        }
+
+        orderStatus.textContent =
+          "Thank you! Your order number is " +
+          result.orderNumber +
+          ". Please save this number and send your payment confirmation.";
+
+        orderStatus.style.color = "#173D23";
+        placeOrderButton.textContent = "Order Submitted";
+
+        localStorage.removeItem("aikoCart");
+
+        if (typeof updateCartCount === "function") {
+          updateCartCount();
+        }
+
+      } catch (error) {
+        console.error("Order submission error:", error);
+
+        orderStatus.textContent =
+          error.message ||
+          "We could not confirm your order submission. Please contact us at aikomatchaph@gmail.com before trying again, so we can check whether your order was received.";
+
+        orderStatus.style.color = "#a33";
+        placeOrderButton.disabled = false;
+        placeOrderButton.textContent = "Try Again";
+      }
+    });
+  })();
   </script>
 </body>
 </html>
+
