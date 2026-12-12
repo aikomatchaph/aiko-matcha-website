@@ -726,6 +726,12 @@
 
       cart.forEach(item => {
         const name = String(item.name || "").trim().toLowerCase();
+
+if (name.includes("hinata")) {
+  // Hinata
+} else if (name.includes("shinrin")) {
+  // Shinrin
+}
         const quantity = Number(item.quantity || 0);
         const originalPrice = Number(item.price || 0);
 
@@ -756,6 +762,12 @@
       }
 
       const name = String(item.name || "").trim().toLowerCase();
+
+if (name.includes("hinata")) {
+  // Hinata
+} else if (name.includes("shinrin")) {
+  // Shinrin
+}
 
       if (name === "hinata") {
         return EXCLUSIVE_PRICES.hinata;
