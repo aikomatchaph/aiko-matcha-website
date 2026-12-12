@@ -726,21 +726,15 @@
 
       cart.forEach(item => {
         const name = String(item.name || "").trim().toLowerCase();
-
-if (name.includes("hinata")) {
-  // Hinata
-} else if (name.includes("shinrin")) {
-  // Shinrin
-}
         const quantity = Number(item.quantity || 0);
         const originalPrice = Number(item.price || 0);
 
-        if (name === "hinata") {
+        if (name.includes("hinata")) {
           amount += Math.max(
             0, originalPrice - EXCLUSIVE_PRICES.hinata
           ) * quantity;
           eligibleQuantity += quantity;
-        } else if (name === "shinrin") {
+        } else if (name.includes("shinrin")) {
           amount += Math.max(
             0, originalPrice - EXCLUSIVE_PRICES.shinrin
           ) * quantity;
@@ -763,17 +757,11 @@ if (name.includes("hinata")) {
 
       const name = String(item.name || "").trim().toLowerCase();
 
-if (name.includes("hinata")) {
-  // Hinata
-} else if (name.includes("shinrin")) {
-  // Shinrin
-}
-
-      if (name === "hinata") {
+      if (name.includes("hinata")) {
         return EXCLUSIVE_PRICES.hinata;
       }
 
-      if (name === "shinrin") {
+      if (name.includes("shinrin")) {
         return EXCLUSIVE_PRICES.shinrin;
       }
 
@@ -1136,4 +1124,3 @@ if (name.includes("hinata")) {
   </script>
 </body>
 </html>
-
