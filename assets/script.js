@@ -1,6 +1,6 @@
 
 const CONTACT_EMAIL = "aikomatchaph@gmail.com";
-const INSTAGRAM_URL = "https://www.instagram.com/";
+const INSTAGRAM_URL = "https://www.instagram.com/aikomatchaph/";
 
 // Hamburger menu
 document.addEventListener('DOMContentLoaded', function () {
@@ -9,7 +9,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (menuButton && mobileMenu) {
     menuButton.addEventListener('click', function () {
-      mobileMenu.classList.toggle('open');
+      const isOpen = mobileMenu.classList.toggle('open');
+
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute(
+        'aria-label',
+        isOpen ? 'Close menu' : 'Open menu'
+      );
     });
   }
 
@@ -20,9 +26,14 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+// Cart
 function getCart() {
   try {
-    return JSON.parse(localStorage.getItem('aikoCart') || '[]');
+    const cart = JSON.parse(
+      localStorage.getItem('aikoCart') || '[]'
+    );
+
+    return Array.isArray(cart) ? cart : [];
   } catch {
     return [];
   }
@@ -30,8 +41,10 @@ function getCart() {
 
 function updateCartCount() {
   const cart = getCart();
+
   const count = cart.reduce(
-    (total, item) => total + Number(item.quantity || 0), 0
+    (total, item) => total + Math.max(0, Number(item.quantity) || 0),
+    0
   );
 
   document.querySelectorAll('#cart-count').forEach(el => {
@@ -45,8 +58,10 @@ document.querySelectorAll('[data-inquiry-form]').forEach(form => {
     e.preventDefault();
 
     const data = new FormData(form);
+
     const subject = encodeURIComponent(
-      'AIKŌ Matcha inquiry — ' + (data.get('product') || 'General')
+      'AIKŌ Matcha inquiry — ' +
+      (data.get('product') || 'General')
     );
 
     const body = encodeURIComponent(
@@ -57,13 +72,13 @@ Quantity: ${data.get('quantity') || 'Not specified'}
 Message: ${data.get('message') || ''}`
     );
 
-    if (CONTACT_EMAIL === 'aikomatchaph@gmail.com') {
+    if (!CONTACT_EMAIL) {
       alert('Please add your contact email in assets/script.js before using the inquiry form.');
       window.open(INSTAGRAM_URL, '_blank', 'noopener');
       return;
     }
 
     window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body};
   });
 });
