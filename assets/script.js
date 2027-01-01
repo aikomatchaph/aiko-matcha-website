@@ -64,6 +64,6 @@ Message: ${data.get('message') || ''}`
     }
 
     window.location.href =
-      mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body};
+      'mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}';
   });
 });
