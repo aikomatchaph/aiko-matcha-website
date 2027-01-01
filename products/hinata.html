@@ -21,53 +21,53 @@
     }
 
     .product-gallery {
-  width: 100%;
-  overflow: hidden;
-}
+      width: 100%;
+      overflow: hidden;
+    }
 
-.product-carousel {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
+    .product-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
 
-.product-carousel::-webkit-scrollbar {
-  display: none;
-}
+    .product-carousel::-webkit-scrollbar {
+      display: none;
+    }
 
-.product-carousel img {
-  flex: 0 0 100%;
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-  scroll-snap-align: start;
-  background: #f7f6f0;
-  display: block;
-}
+    .product-carousel img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      scroll-snap-align: start;
+      background: #f7f6f0;
+      display: block;
+    }
 
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  margin-top: 15px;
-}
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 15px;
+    }
 
-.carousel-dots button {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #ccc;
-  cursor: pointer;
-}
+    .carousel-dots button {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+    }
 
-.carousel-dots button.active {
-  background: #173D23;
-}
+    .carousel-dots button.active {
+      background: #173D23;
+    }
 
     .product-info {
       padding-top: 15px;
@@ -77,8 +77,30 @@
       margin: 12px 0;
     }
 
-    .product-info .price {
+    .product-pricing {
       margin-bottom: 22px;
+    }
+
+    .old-price {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .sale-price {
+      font-size: 22px;
+      font-weight: 500;
+      color: #173D23;
+    }
+
+    .stock-label {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #777;
     }
 
     .product-info p {
@@ -120,41 +142,45 @@
         padding-top: 0;
       }
     }
- /* Minimal centered footer */
-.site-footer {
-  padding: 25px 15px;
-  text-align: center;
-}
 
-.site-footer .footer-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-align: center;
-}
+    /* Minimal centered footer */
+    .site-footer {
+      padding: 25px 15px;
+      text-align: center;
+    }
 
-.site-footer .footer-brand img {
-  height: 30px !important;
-  width: auto;
-}
+    .site-footer .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
 
-.site-footer p {
-  margin: 0;
-  font-size: 10px;
-  line-height: 1.5;
-} </style>
+    .site-footer .footer-brand img {
+      height: 30px !important;
+      width: auto;
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 
 <body>
 
+  <!-- ANNOUNCEMENT -->
   <div class="announcement">
-    FREE SHIPPING ON ORDERS ₱2,000 AND ABOVE
+    FREE SHIPPING ON ORDERS ₱1,500 AND ABOVE
   </div>
 
   <!-- HEADER -->
   <header class="site-header">
+
     <div class="nav-wrap">
 
       <button
@@ -195,6 +221,7 @@
       <a href="../about.html">About Aikō</a>
       <a href="../contact.html">Contact</a>
     </nav>
+
   </header>
 
   <!-- PRODUCT DETAILS -->
@@ -202,27 +229,44 @@
 
     <div class="product-detail">
 
+      <!-- PRODUCT GALLERY -->
       <div class="product-gallery">
-  <div class="product-carousel" id="hinataCarousel">
-    <img src="../assets/Hinata.JPG" alt="Hinata Japanese matcha">
-    <img src="../assets/IMG_6809.jpeg" alt="Hinata matcha product detail">
-    <img src="../assets/IMG_6816.jpeg" alt="Hinata matcha presentation">
-    <img src="../assets/IMG_6817.jpeg" alt="Hinata matcha">
-  </div>
 
-  <div class="carousel-dots" id="hinataDots">
-    <button class="active" aria-label="Image 1"></button>
-    <button aria-label="Image 2"></button>
-    <button aria-label="Image 3"></button>
-    <button aria-label="Image 4"></button>
-  </div>
-</div>
+        <div class="product-carousel" id="hinataCarousel">
 
+          <img src="../assets/Hinata.JPG" alt="Hinata Japanese matcha">
+
+          <img src="../assets/IMG_6809.jpeg" alt="Hinata matcha product detail">
+
+          <img src="../assets/IMG_6816.jpeg" alt="Hinata matcha presentation">
+
+          <img src="../assets/IMG_6817.jpeg" alt="Hinata matcha">
+
+        </div>
+
+        <div class="carousel-dots" id="hinataDots">
+          <button class="active" aria-label="Image 1"></button>
+          <button aria-label="Image 2"></button>
+          <button aria-label="Image 3"></button>
+          <button aria-label="Image 4"></button>
+        </div>
+
+      </div>
+
+      <!-- PRODUCT INFORMATION -->
       <div class="product-info">
 
         <h1>Hinata</h1>
 
-        <div class="price">₱1,250.00</div>
+        <div class="product-pricing">
+
+          <div class="old-price">₱1,250.00</div>
+
+          <div class="sale-price">₱1,050.00</div>
+
+          <span class="stock-label">Last Few Stocks</span>
+
+        </div>
 
         <p>
           A refined expression of Saemidori from Yame, Japan —
@@ -253,12 +297,14 @@
         </p>
 
       </div>
+
     </div>
 
   </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="footer-inner">
 
       <a href="../index.html" class="footer-brand">
@@ -276,10 +322,14 @@
       </p>
 
     </div>
+
   </footer>
 
+  <!-- CART JAVASCRIPT -->
   <script>
+
     function addHinataToCart() {
+
       let cart = [];
 
       try {
@@ -288,59 +338,92 @@
         cart = [];
       }
 
-      const existingItem = cart.find(item => item.name === 'Hinata');
+      const existingItem = cart.find(
+        item => item.name === 'Hinata (30g)' || item.name === 'Hinata'
+      );
 
       if (existingItem) {
-        existingItem.quantity = Number(existingItem.quantity || 0) + 1;
+
+        existingItem.name = 'Hinata (30g)';
+        existingItem.price = 1050;
+        existingItem.quantity =
+          Number(existingItem.quantity || 0) + 1;
+
       } else {
+
         cart.push({
-          name: 'Hinata',
-          price: 1250,
+          name: 'Hinata (30g)',
+          price: 1050,
           quantity: 1
         });
+
       }
 
       localStorage.setItem('aikoCart', JSON.stringify(cart));
 
       if (typeof updateCartCount === 'function') {
+
         updateCartCount();
+
       } else {
+
         const count = cart.reduce(
-          (total, item) => total + Number(item.quantity || 0), 0
+          (total, item) => total + Number(item.quantity || 0),
+          0
         );
+
         const cartCount = document.getElementById('cart-count');
-        if (cartCount) cartCount.textContent = count;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+        }
+
       }
 
       alert('Hinata has been added to your cart!');
+
     }
+
   </script>
 
+  <!-- MAIN JAVASCRIPT -->
   <script src="../assets/script.js" defer></script>
 
-<script>
-  const carousel = document.getElementById('hinataCarousel');
-  const dots = document.querySelectorAll('#hinataDots button');
+  <!-- IMAGE CAROUSEL -->
+  <script>
 
-  function updateDots() {
-    const index = Math.round(
-      carousel.scrollLeft / carousel.clientWidth
-    );
+    const carousel = document.getElementById('hinataCarousel');
 
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
-    });
-  }
+    const dots = document.querySelectorAll('#hinataDots button');
 
-  carousel.addEventListener('scroll', updateDots);
+    function updateDots() {
 
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      carousel.scrollTo({
-        left: index * carousel.clientWidth,
-        behavior: 'smooth'
+      const index = Math.round(
+        carousel.scrollLeft / carousel.clientWidth
+      );
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
       });
+
+    }
+
+    carousel.addEventListener('scroll', updateDots);
+
+    dots.forEach((dot, index) => {
+
+      dot.addEventListener('click', () => {
+
+        carousel.scrollTo({
+          left: index * carousel.clientWidth,
+          behavior: 'smooth'
+        });
+
+      });
+
     });
-  });
-</script></body>
+
+  </script>
+
+</body>
 </html>
