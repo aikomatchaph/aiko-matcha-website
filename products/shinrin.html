@@ -38,16 +38,17 @@
       display: none;
     }
 
-   .product-carousel img {
-  flex: 0 0 100%;
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-  scroll-snap-align: start;
-  background: #f7f6f0;
-  display: block;
-}
+    .product-carousel img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      scroll-snap-align: start;
+      background: #f7f6f0;
+      display: block;
+    }
+
     .carousel-dots {
       display: flex;
       justify-content: center;
@@ -78,8 +79,30 @@
       margin: 12px 0;
     }
 
-    .product-info .price {
+    .product-pricing {
       margin-bottom: 22px;
+    }
+
+    .old-price {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .sale-price {
+      font-size: 22px;
+      font-weight: 500;
+      color: #173D23;
+    }
+
+    .stock-label {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #777;
     }
 
     .product-info p {
@@ -152,12 +175,14 @@
 
 <body>
 
+  <!-- ANNOUNCEMENT -->
   <div class="announcement">
-    FREE SHIPPING ON ORDERS ₱2,000 AND ABOVE
+    FREE SHIPPING ON ORDERS ₱1,500 AND ABOVE
   </div>
 
   <!-- HEADER -->
   <header class="site-header">
+
     <div class="nav-wrap">
 
       <button
@@ -198,6 +223,7 @@
       <a href="../about.html">About Aikō</a>
       <a href="../contact.html">Contact</a>
     </nav>
+
   </header>
 
   <!-- PRODUCT DETAILS -->
@@ -205,14 +231,17 @@
 
     <div class="product-detail">
 
+      <!-- PRODUCT GALLERY -->
       <div class="product-gallery">
 
         <div class="product-carousel" id="shinrinCarousel">
+
           <img src="../assets/Shinrin.JPG" alt="Shinrin Japanese matcha">
           <img src="../assets/IMG_6846.jpeg" alt="Shinrin matcha product detail">
           <img src="../assets/IMG_6858.jpeg" alt="Shinrin matcha presentation">
           <img src="../assets/IMG_6860.jpeg" alt="Shinrin matcha">
           <img src="../assets/IMG_6871.jpeg" alt="Shinrin matcha product">
+
         </div>
 
         <div class="carousel-dots" id="shinrinDots">
@@ -225,11 +254,20 @@
 
       </div>
 
+      <!-- PRODUCT INFORMATION -->
       <div class="product-info">
 
         <h1>Shinrin</h1>
 
-        <div class="price">₱950.00</div>
+        <div class="product-pricing">
+
+          <div class="old-price">₱950.00</div>
+
+          <div class="sale-price">₱850.00</div>
+
+          <span class="stock-label">Last Few Stocks</span>
+
+        </div>
 
         <p>
           A rich expression of Okumidori from Yame, Japan.
@@ -267,6 +305,7 @@
 
   <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="footer-inner">
 
       <a href="../index.html" class="footer-brand">
@@ -284,11 +323,14 @@
       </p>
 
     </div>
+
   </footer>
 
   <!-- ADD TO CART -->
   <script>
+
     function addShinrinToCart() {
+
       let cart = [];
 
       try {
@@ -297,41 +339,63 @@
         cart = [];
       }
 
-      const existingItem = cart.find(item => item.name === 'Shinrin');
+      const existingItem = cart.find(
+        item => item.name === 'Shinrin (30g)' || item.name === 'Shinrin'
+      );
 
       if (existingItem) {
-        existingItem.quantity = Number(existingItem.quantity || 0) + 1;
+
+        existingItem.name = 'Shinrin (30g)';
+        existingItem.price = 850;
+        existingItem.quantity =
+          Number(existingItem.quantity || 0) + 1;
+
       } else {
+
         cart.push({
-          name: 'Shinrin',
-          price: 950,
+          name: 'Shinrin (30g)',
+          price: 850,
           quantity: 1
         });
+
       }
 
       localStorage.setItem('aikoCart', JSON.stringify(cart));
 
       if (typeof updateCartCount === 'function') {
+
         updateCartCount();
+
       } else {
+
         const count = cart.reduce(
-          (total, item) => total + Number(item.quantity || 0), 0
+          (total, item) => total + Number(item.quantity || 0),
+          0
         );
 
         const cartCount = document.getElementById('cart-count');
-        if (cartCount) cartCount.textContent = count;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+        }
+
       }
 
       alert('Shinrin has been added to your cart!');
+
     }
+
   </script>
 
   <!-- IMAGE CAROUSEL -->
   <script>
+
     const carousel = document.getElementById('shinrinCarousel');
+
     const dots = document.querySelectorAll('#shinrinDots button');
 
     function updateDots() {
+
       const index = Math.round(
         carousel.scrollLeft / carousel.clientWidth
       );
@@ -339,18 +403,24 @@
       dots.forEach((dot, i) => {
         dot.classList.toggle('active', i === index);
       });
+
     }
 
     carousel.addEventListener('scroll', updateDots);
 
     dots.forEach((dot, index) => {
+
       dot.addEventListener('click', () => {
+
         carousel.scrollTo({
           left: index * carousel.clientWidth,
           behavior: 'smooth'
         });
+
       });
+
     });
+
   </script>
 
   <script src="../assets/script.js" defer></script>
