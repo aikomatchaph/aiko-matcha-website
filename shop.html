@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f0">
+
   <title>Shop All | AIKŌ Matcha</title>
+
   <meta name="description" content="Discover thoughtfully sourced Japanese matcha from Yame, Japan at AIKŌ Matcha.">
+
   <link rel="stylesheet" href="assets/styles.css">
 
   <style>
@@ -44,123 +47,111 @@
       justify-content: space-between;
       align-items: flex-start;
     }
-  .cart-section {
-  margin: 50px auto;
-  padding: 30px;
-  max-width: 700px;
-  background: #fff;
-  border: 1px solid #e5e5df;
-}
 
-.cart-section h2 {
-  font-size: 22px;
-  margin-bottom: 20px;
-}
+    .old-price {
+      font-size: 13px;
+      color: #999;
+      text-decoration: line-through;
+      margin-bottom: 3px;
+    }
 
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid #e5e5df;
-  font-size: 13px;
-}
+    .sale-price {
+      font-size: 16px;
+      font-weight: 500;
+      color: #173D23;
+    }
 
-.cart-total {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 20px;
-  font-weight: 600;
-}
+    .stock-label {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #777;
+    }
 
-.checkout-btn {
-  display: block;
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-  background: #173D23;
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.checkout-btn:hover {
-  background: #285333;
-}
-
-.empty-cart {
-  font-size: 13px;
-  color: #777;
-}
-
-</style>
+  </style>
 </head>
 
 <body>
 
+  <!-- ANNOUNCEMENT BAR -->
   <div class="announcement">
-    FREE SHIPPING ON ORDERS ₱2,500 AND ABOVE
+    FREE SHIPPING ON ORDERS ₱1,500 AND ABOVE
   </div>
 
+  <!-- HEADER -->
   <header class="site-header">
 
-  <div class="nav-wrap">
+    <div class="nav-wrap">
 
-    <button class="menu-toggle"
-      aria-label="Open menu"
-      onclick="toggleMenu()">
-      ☰
-    </button>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        onclick="toggleMenu()"
+      >
+        ☰
+      </button>
 
-    <a class="brand" href="index.html">
-      <img src="assets/aiko-logo.png"
-        alt="AIKŌ Matcha"
-        style="height:45px; width:auto; display:block;">
-    </a>
+      <a class="brand" href="index.html">
+        <img
+          src="assets/aiko-logo.png"
+          alt="AIKŌ Matcha"
+          style="height:45px;width:auto;display:block;"
+        >
+      </a>
 
-   <a class="cart-link" href="cart.html" aria-label="Shopping cart">
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="21"
-    height="21"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="9" cy="21" r="1"/>
-    <circle cx="20" cy="21" r="1"/>
-    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-  </svg>
-  <span id="cart-count">0</span>
-</a>
-  </div>
+      <a class="cart-link" href="cart.html" aria-label="Shopping cart">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span id="cart-count">0</span>
+      </a>
 
-  <nav class="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="shop.html">Shop All</a>
-      <a href="holiday-sets.html">Holiday Sets</a>
-    <a href="about.html">Our Story</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+    </div>
 
-</header>
+    <!-- DROPDOWN MENU -->
+    <nav class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop All</a>
+      <a href="about.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+    </nav>
 
+  </header>
+
+  <!-- MAIN CONTENT -->
   <main>
 
     <section class="page-intro">
+
       <h1>The collection</h1>
+
       <p>
         Explore our current selection of matcha from Yame, Japan.
         Choose the expression that feels right for your daily ritual.
       </p>
+
     </section>
 
+    <!-- PRODUCTS -->
     <section class="container section" style="padding-top:15px;">
+
       <div class="product-grid">
 
         <!-- HINATA -->
@@ -174,13 +165,22 @@
 
             <div class="product-info">
               <div>
+
                 <h3>Hinata (30g)</h3>
-                <div class="price">₱1,250.00</div>
+
+                <div class="old-price">₱1,250.00</div>
+
+                <div class="sale-price">₱1,050.00</div>
+
+                <span class="stock-label">Last Few Stocks</span>
+
               </div>
             </div>
 
-            <button class="add-cart-btn"
-              onclick="addToCart('Hinata (30g)', 1250)">
+            <button
+              class="add-cart-btn"
+              onclick="addToCart('Hinata (30g)', 1050)"
+            >
               ADD TO CART
             </button>
 
@@ -191,6 +191,7 @@
             </a>
 
           </div>
+
         </article>
 
         <!-- SHINRIN -->
@@ -204,13 +205,22 @@
 
             <div class="product-info">
               <div>
+
                 <h3>Shinrin (30g)</h3>
-                <div class="price">₱950.00</div>
+
+                <div class="old-price">₱950.00</div>
+
+                <div class="sale-price">₱850.00</div>
+
+                <span class="stock-label">Last Few Stocks</span>
+
               </div>
             </div>
 
-            <button class="add-cart-btn"
-              onclick="addToCart('Shinrin (30g)', 950)">
+            <button
+              class="add-cart-btn"
+              onclick="addToCart('Shinrin (30g)', 850)"
+            >
               ADD TO CART
             </button>
 
@@ -221,142 +231,119 @@
             </a>
 
           </div>
+
         </article>
 
-     </div>
+      </div>
+
+    </section>
 
   </main>
 
   <!-- FOOTER -->
   <footer class="footer">
+
     <div class="container">
 
       <div class="footer-grid">
 
         <div>
+
           <a class="brand" href="index.html">
-            <img src="assets/aiko-logo.png"
-                 alt="Aikō Matcha"
-                 style="height:35px; width:auto; display:block;">
+            <img
+              src="assets/aiko-logo.png"
+              alt="Aikō Matcha"
+              style="height:35px;width:auto;display:block;"
+            >
           </a>
 
           <p>
             Thoughtfully sourced matcha from Yame, Japan.
             A little moment of calm in every cup.
           </p>
-        </div>
 
-        <div>
-          <div class="eyebrow">Explore</div>
-          <div class="footer-links">
-            <a href="shop.html">Shop All</a>
-      <a href="holiday-sets.html">Holiday Sets</a>
-            <a href="about.html">About Aikō</a>
-            <a href="contact.html">Contact</a>
-          </div>
-        </div>
-
-        <div>
-          <div class="eyebrow">Get in touch</div>
-         <div class="footer-links">
-  <a href="contact.html">Product inquiries</a>
-
-  <a href="https://www.instagram.com/" target="_blank" rel="noopener">
-    Instagram
-  </a>
-
-  <a href="https://www.tiktok.com/@aikomatchaph?_r=1&_t=ZS-9BJpIWGnuqa" target="_blank" rel="noopener">
-    TikTok
-  </a>
-
-  <a href="https://www.facebook.com/share/1FNJAM6pXR/?mibextid=wwXIfr" target="_blank" rel="noopener">
-    Facebook
-  </a>
-</div>
         </div>
 
       </div>
 
       <div class="copyright">
-        <span>© <span data-year></span> AIKŌ Matcha. All rights reserved.</span>
-        <span>Made for slow, thoughtful moments.</span>
+
+        <span>
+          © <span data-year></span> AIKŌ Matcha. All rights reserved.
+        </span>
+
+        <span>
+          Made for slow, thoughtful moments.
+        </span>
+
       </div>
 
     </div>
+
   </footer>
 
+  <!-- CART JAVASCRIPT -->
   <script>
-  function getCart() {
-    return JSON.parse(localStorage.getItem('aikoCart') || '[]');
-  }
 
-  function addToCart(name, price) {
-    let cart = getCart();
-
-    const existing = cart.find(item => item.name === name);
-
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      cart.push({
-        name: name,
-        price: price,
-        quantity: 1
-      });
+    function getCart() {
+      return JSON.parse(localStorage.getItem('aikoCart') || '[]');
     }
 
-    localStorage.setItem('aikoCart', JSON.stringify(cart));
+    function updateCartCount() {
+      const cart = getCart();
 
-    const messageId = name.startsWith('Hinata')
-      ? 'hinata-message'
-      : 'shinrin-message';
+      const count = cart.reduce(
+        (total, item) => total + Number(item.quantity || 0),
+        0
+      );
 
-    document.getElementById(messageId).textContent =
-      'Added to cart ✓';
+      const countElement = document.getElementById('cart-count');
 
-    renderCart();
-  }
-
-  function renderCart() {
-    const cart = getCart();
-    const itemsContainer = document.getElementById('cart-items');
-    const totalElement = document.getElementById('cart-total');
-    const checkoutButton = document.getElementById('checkout-btn');
-
-    let total = 0;
-
-    if (cart.length === 0) {
-      itemsContainer.innerHTML =
-        '<p class="empty-cart">Your cart is currently empty.</p>';
-
-      checkoutButton.style.display = 'none';
-    } else {
-      itemsContainer.innerHTML = cart.map(item => {
-        const subtotal = item.price * item.quantity;
-        total += subtotal;
-
-        return `
-          <div class="cart-item">
-            <span>${item.name} × ${item.quantity}</span>
-            <span>₱${subtotal.toLocaleString('en-PH', {
-              minimumFractionDigits: 2
-            })}</span>
-          </div>
-        `;
-      }).join('');
-
-      checkoutButton.style.display = 'block';
+      if (countElement) {
+        countElement.textContent = count;
+      }
     }
 
-    totalElement.textContent = '₱' + total.toLocaleString('en-PH', {
-      minimumFractionDigits: 2
+    function addToCart(name, price) {
+
+      let cart = getCart();
+
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+
+        existing.price = price;
+        existing.quantity += 1;
+
+      } else {
+
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+
+      }
+
+      localStorage.setItem('aikoCart', JSON.stringify(cart));
+
+      const messageId = name.startsWith('Hinata')
+        ? 'hinata-message'
+        : 'shinrin-message';
+
+      document.getElementById(messageId).textContent =
+        'Added to cart ✓';
+
+      updateCartCount();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
     });
-  }
 
-  document.addEventListener('DOMContentLoaded', renderCart);
-</script>
+  </script>
 
-  <script src="assets/script.js"></script>
+  <script src="assets/script.js" defer></script>
 
 </body>
 </html>
