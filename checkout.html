@@ -620,7 +620,7 @@
       return;
     }
 
-    // Ensure checkout uses the current product prices.
+    // Apply current product prices.
     cart.forEach(item => {
       const name = String(item.name || "").trim().toLowerCase();
 
@@ -651,6 +651,7 @@
       Maya: "assets/paymaya.png"
     };
 
+    // Render product names and prices.
     function renderCartItems() {
       itemsContainer.innerHTML = "";
 
@@ -660,7 +661,8 @@
 
         const name = document.createElement("span");
         name.textContent =
-          '${item.name || "Product"} × ${Number(item.quantity || 0)}';
+          (item.name || "Product") + " × " +
+          Number(item.quantity || 0);
 
         const price = document.createElement("span");
         price.textContent = money(
@@ -707,10 +709,6 @@
       document.getElementById("checkout-shipping").textContent =
         selected ? money(shipping) : "Select shipping";
 
-      const shippingLabel = document.querySelector(
-        ".summary-item span"
-      );
-
       const total = subtotal + shipping;
 
       document.getElementById("checkout-total").textContent =
@@ -723,6 +721,7 @@
       input.addEventListener("change", updateTotal);
     });
 
+    // Payment QR code display.
     document.querySelectorAll('input[name="payment"]').forEach(input => {
       input.addEventListener("change", function () {
         const qr = document.getElementById("payment-qr");
@@ -748,6 +747,7 @@
     const orderStatus =
       document.getElementById("order-status");
 
+    // Submit order.
     checkoutForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
