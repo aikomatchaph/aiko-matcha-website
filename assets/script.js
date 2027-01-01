@@ -2,43 +2,54 @@
 const CONTACT_EMAIL = "aikomatchaph@gmail.com";
 const INSTAGRAM_URL = "https://www.instagram.com/aikomatchaph/";
 
-// Run website functions after the page loads
+// WEBSITE FUNCTIONS
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Hamburger menu
-  const menuButton = document.querySelector('.menu-toggle');
-  const mobileMenu = document.querySelector('.mobile-nav');
+  // HAMBURGER MENU
+  document.addEventListener('click', function (e) {
+    const menuButton = e.target.closest('.menu-toggle');
 
-  if (menuButton && mobileMenu) {
-    menuButton.addEventListener('click', function () {
-      const isOpen = mobileMenu.classList.toggle('open');
+    if (!menuButton) return;
 
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute(
-        'aria-label',
-        isOpen ? 'Close menu' : 'Open menu'
-      );
-    });
+    const mobileMenu = document.querySelector('.mobile-nav');
 
-    // Close menu after selecting a navigation link
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', function () {
-        mobileMenu.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open menu');
-      });
-    });
-  }
+    if (!mobileMenu) return;
 
-  // Update cart count
+    const isOpen = mobileMenu.classList.toggle('open');
+
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute(
+      'aria-label',
+      isOpen ? 'Close menu' : 'Open menu'
+    );
+  });
+
+  // CLOSE MENU AFTER CLICKING A LINK
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.mobile-nav a')) return;
+
+    const mobileMenu = document.querySelector('.mobile-nav');
+    const menuButton = document.querySelector('.menu-toggle');
+
+    if (mobileMenu) {
+      mobileMenu.classList.remove('open');
+    }
+
+    if (menuButton) {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open menu');
+    }
+  });
+
+  // UPDATE CART COUNT
   updateCartCount();
 
-  // Automatically update copyright year
+  // AUTOMATIC COPYRIGHT YEAR
   document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = new Date().getFullYear();
   });
 
-  // Inquiry form
+  // INQUIRY FORM
   document.querySelectorAll('[data-inquiry-form]').forEach(form => {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -71,7 +82,7 @@ Message: ${data.get('message') || ''}`
 
 });
 
-// Cart functions
+// CART FUNCTIONS
 function getCart() {
   try {
     const cart = JSON.parse(
@@ -98,10 +109,10 @@ function updateCartCount() {
   });
 }
 
-// Refresh cart count when returning to a page
+// REFRESH CART WHEN RETURNING TO A PAGE
 window.addEventListener('pageshow', updateCartCount);
 
-// Refresh cart count if another tab changes the cart
+// REFRESH CART WHEN ANOTHER TAB CHANGES IT
 window.addEventListener('storage', function (e) {
   if (e.key === 'aikoCart') {
     updateCartCount();
