@@ -117,6 +117,13 @@
       margin: 15px 0 25px;
     }
 
+    .shipping-message {
+      font-size: 12px;
+      color: #173D23;
+      line-height: 1.7;
+      margin: 15px 0;
+    }
+
     .cart-actions {
       display: flex;
       flex-direction: column;
@@ -188,9 +195,8 @@
 
   <!-- ANNOUNCEMENT BAR -->
   <div class="announcement">
-    FREE SHIPPING ON ORDERS ₱2,500 AND ABOVE
+    FREE SHIPPING ON ORDERS ₱1,500 AND ABOVE
   </div>
-
 
   <!-- HEADER -->
   <header class="site-header">
@@ -215,37 +221,35 @@
       </a>
 
       <a class="cart-link" href="cart.html" aria-label="Shopping cart">
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="21"
-    height="21"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="9" cy="21" r="1"/>
-    <circle cx="20" cy="21" r="1"/>
-    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-  </svg>
-  <span id="cart-count">0</span>
-</a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span id="cart-count">0</span>
+      </a>
 
     </div>
 
     <nav class="mobile-nav">
       <a href="index.html">Home</a>
       <a href="shop.html">Shop All</a>
-      <a href="holiday-sets.html">Holiday Sets</a>
       <a href="about.html">About Aikō</a>
       <a href="contact.html">Contact</a>
     </nav>
 
   </header>
-
 
   <!-- CART CONTENT -->
   <main class="cart-page">
@@ -258,7 +262,6 @@
     <div id="cart-content"></div>
 
   </main>
-
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -277,32 +280,63 @@
           </a>
 
           <p>
-            Thoughtfully sourced matcha from Yame, Japan. A little moment of calm in every cup.
+            Thoughtfully sourced matcha from Yame, Japan.
+            A little moment of calm in every cup.
           </p>
         </div>
+
       </div>
+
       <div class="copyright">
+
         <span>
           © <span data-year></span> AIKŌ Matcha. All rights reserved.
         </span>
 
         <span>Made for slow, thoughtful moments.</span>
+
       </div>
 
     </div>
 
   </footer>
 
-
   <!-- JAVASCRIPT -->
   <script src="assets/script.js" defer></script>
 
   <script>
+
     const CART_KEY = 'aikoCart';
+    const FREE_SHIPPING_THRESHOLD = 1500;
+
+    // Updated product prices
+    const CURRENT_PRICES = {
+      'Hinata': {
+        name: 'Hinata (30g)',
+        price: 1050
+      },
+      'Hinata (30g)': {
+        name: 'Hinata (30g)',
+        price: 1050
+      },
+      'Shinrin': {
+        name: 'Shinrin (30g)',
+        price: 850
+      },
+      'Shinrin (30g)': {
+        name: 'Shinrin (30g)',
+        price: 850
+      }
+    };
 
     function getCartItems() {
       try {
-        return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        const cart = JSON.parse(
+          localStorage.getItem(CART_KEY) || '[]'
+        );
+
+        return Array.isArray(cart) ? cart : [];
+
       } catch (error) {
         return [];
       }
@@ -313,6 +347,26 @@
       renderCart();
     }
 
+    // Correct old product prices automatically
+    function updateOldPrices(cart) {
+
+      return cart.map(item => {
+
+        const updatedProduct = CURRENT_PRICES[item.name];
+
+        if (updatedProduct) {
+          return {
+            ...item,
+            name: updatedProduct.name,
+            price: updatedProduct.price
+          };
+        }
+
+        return item;
+
+      });
+    }
+
     function formatPrice(price) {
       return new Intl.NumberFormat('en-PH', {
         style: 'currency',
@@ -321,11 +375,19 @@
     }
 
     function renderCart() {
-      const cart = getCartItems();
+
+      let cart = getCartItems();
+
+      // Apply current product prices
+      cart = updateOldPrices(cart);
+
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
       const container = document.getElementById('cart-content');
 
       const itemCount = cart.reduce(
-        (total, item) => total + Number(item.quantity || 0), 0
+        (total, item) => total + Number(item.quantity || 0),
+        0
       );
 
       document.querySelectorAll('#cart-count').forEach(element => {
@@ -333,21 +395,35 @@
       });
 
       if (cart.length === 0) {
+
         container.innerHTML = `
           <div class="empty-cart">
             <h2>Your bag is empty.</h2>
-            <p>It looks like you haven't found your matcha just yet.</p>
-            <a href="shop.html" class="button">Explore our matcha</a>
+
+            <p>
+              It looks like you haven't found your matcha just yet.
+            </p>
+
+            <a href="shop.html" class="button">
+              Explore our matcha
+            </a>
           </div>
         `;
+
         return;
       }
 
       let subtotal = 0;
 
       const itemsHTML = cart.map((item, index) => {
+
         const price = Number(item.price) || 0;
-        const quantity = Math.max(1, Number(item.quantity) || 1);
+
+        const quantity = Math.max(
+          1,
+          Number(item.quantity) || 1
+        );
+
         const itemTotal = price * quantity;
 
         subtotal += itemTotal;
@@ -356,18 +432,41 @@
           <div class="cart-item">
 
             <div class="cart-item-info">
-              <div class="cart-item-name">${escapeHTML(item.name)}</div>
-              <div class="cart-item-price">${formatPrice(price)} each</div>
+
+              <div class="cart-item-name">
+                ${escapeHTML(item.name)}
+              </div>
+
+              <div class="cart-item-price">
+                ${formatPrice(price)} each
+              </div>
+
             </div>
 
             <div class="quantity-control">
-              <button type="button" data-action="decrease" data-index="${index}" aria-label="Decrease quantity">−</button>
+
+              <button
+                type="button"
+                data-action="decrease"
+                data-index="${index}"
+                aria-label="Decrease quantity"
+              >−</button>
+
               <span>${quantity}</span>
-              <button type="button" data-action="increase" data-index="${index}" aria-label="Increase quantity">+</button>
+
+              <button
+                type="button"
+                data-action="increase"
+                data-index="${index}"
+                aria-label="Increase quantity"
+              >+</button>
+
             </div>
 
             <div class="cart-item-total">
+
               <strong>${formatPrice(itemTotal)}</strong>
+
               <button
                 type="button"
                 class="remove-item"
@@ -376,13 +475,43 @@
               >
                 Remove
               </button>
+
             </div>
 
           </div>
         `;
+
       }).join('');
 
+      // Free shipping calculation
+      const qualifiesForFreeShipping =
+        subtotal >= FREE_SHIPPING_THRESHOLD;
+
+      let shippingMessage = '';
+
+      if (qualifiesForFreeShipping) {
+
+        shippingMessage = `
+          <p class="shipping-message">
+            ✓ You've qualified for free shipping!
+          </p>
+        `;
+
+      } else {
+
+        const remaining =
+          FREE_SHIPPING_THRESHOLD - subtotal;
+
+        shippingMessage = `
+          <p class="shipping-message">
+            Add ${formatPrice(remaining)} more to enjoy free shipping.
+          </p>
+        `;
+
+      }
+
       container.innerHTML = `
+
         <div class="cart-items">
           ${itemsHTML}
         </div>
@@ -394,27 +523,37 @@
             <strong>${formatPrice(subtotal)}</strong>
           </div>
 
+          ${shippingMessage}
+
           <p class="cart-note">
-            Enjoy free shipping on orders of ₱2,500 and above. Shipping fees for other orders are calculated at checkout.
+            Free shipping on orders of ₱1,500 and above.
+            Shipping fees for other orders are calculated at checkout.
           </p>
 
           <div class="cart-actions">
+
             <a href="checkout.html" class="button">
               Proceed to checkout
             </a>
+
           </div>
 
           <div style="text-align:center;">
+
             <a href="shop.html" class="continue-shopping">
               Continue shopping
             </a>
+
           </div>
 
         </div>
+
       `;
+
     }
 
     function escapeHTML(value) {
+
       return String(value).replace(/[&<>"']/g, character => ({
         '&': '&amp;',
         '<': '&lt;',
@@ -422,39 +561,53 @@
         '"': '&quot;',
         "'": '&#039;'
       })[character]);
+
     }
 
-    document.getElementById('cart-content').addEventListener('click', function(event) {
-      const button = event.target.closest('[data-action]');
+    document.getElementById('cart-content').addEventListener(
+      'click',
+      function(event) {
 
-      if (!button) return;
+        const button = event.target.closest('[data-action]');
 
-      const action = button.dataset.action;
-      const index = Number(button.dataset.index);
-      const cart = getCartItems();
+        if (!button) return;
 
-      if (!cart[index]) return;
+        const action = button.dataset.action;
+        const index = Number(button.dataset.index);
 
-      if (action === 'increase') {
-        cart[index].quantity = Number(cart[index].quantity || 1) + 1;
-      }
+        const cart = getCartItems();
 
-      if (action === 'decrease') {
-        cart[index].quantity = Number(cart[index].quantity || 1) - 1;
+        if (!cart[index]) return;
 
-        if (cart[index].quantity <= 0) {
+        if (action === 'increase') {
+
+          cart[index].quantity =
+            Number(cart[index].quantity || 1) + 1;
+
+        }
+
+        if (action === 'decrease') {
+
+          cart[index].quantity =
+            Number(cart[index].quantity || 1) - 1;
+
+          if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+          }
+
+        }
+
+        if (action === 'remove') {
           cart.splice(index, 1);
         }
-      }
 
-      if (action === 'remove') {
-        cart.splice(index, 1);
-      }
+        saveCartItems(cart);
 
-      saveCartItems(cart);
-    });
+      }
+    );
 
     renderCart();
+
   </script>
 
 </body>
